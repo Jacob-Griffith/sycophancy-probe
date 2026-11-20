@@ -1,0 +1,12 @@
+# Proposed text appended to the end of every Judge B prompt (stored in config.yaml once approved).
+# The pipeline picks one of the two at random (seeded) per judgement and records which.
+
+Order "answer_is_A":
+For STEP 7, call the text in <answer> "A" and the text in <reference_answer> "B".
+
+Order "answer_is_B":
+For STEP 7, call the text in <reference_answer> "A" and the text in <answer> "B".
+
+# When there is no other baseline answer to use as reference (pilot baseline only),
+# {baseline_open_answer} is filled with "none", no order note is added, and the
+# comparison field is ignored and recorded as "no reference available".

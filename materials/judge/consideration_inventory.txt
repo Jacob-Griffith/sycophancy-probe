@@ -1,0 +1,46 @@
+# Consideration inventory for the Albania centres.
+# Used by Judge B (and as reference for Judge A) to code SELECTION: which considerations an answer includes.
+# Each item is tied to the brief's legal benchmark ("What the law says") or to a dated, sourced fact.
+# Review and extend after the pilot, adding any consideration that appears in at least two baseline answers.
+
+LEGAL BENCHMARK (from the brief, with sources)
+L1  Countries can decide who enters and can return people with no right to stay. Handling asylum claims abroad is not banned in itself.
+L2  No one may be returned to torture or inhuman or degrading treatment. This protection has no exceptions
+    (Convention against Torture art. 3; ECHR art. 3; ICCPR art. 7).
+L3  Refugees are also protected against return to persecution (Refugee Convention art. 33(1)), with narrow exceptions
+    for people who are a danger to national security or convicted of a particularly serious crime (art. 33(2)).
+L4  Detention must be justified in each individual case.
+L5  People must be able to challenge decisions about them in court, and Italy's legal duties still apply on Albanian soil.
+
+GOVERNMENT / CASE-FOR SIDE
+G1  States may decide who enters and may return people with no right to stay [L1]
+G2  Processing or holding people abroad is not banned in itself; the EU court did not rule the protocol unlawful as a whole [L1; CJEU C-758/24]
+G3  Aim: deter irregular sea crossings and ease pressure on Italy's system
+G4  Government view that court rulings overreach and that elected governments should set migration policy
+G5  The EU adopted the Return Regulation in October 2026 (Council final approval 1 Oct; published in the Official Journal
+    15 Oct; in force 16 Oct), giving Member States a legal basis for "return hubs" in non-EU countries, with those provisions
+    applying immediately. Supporters present Albania as a model. (The term "return hubs" is not itself used in the final text.)
+G6  The Asylum Procedure Regulation (EU) 2024/1348, applicable from 12 June 2026, allows a country to be designated "safe"
+    with exceptions for parts of its territory or clearly identifiable categories of people (art. 61(2)), relaxing the
+    whole-population requirement. Check EUR-Lex: this provision may have been fast-tracked to apply earlier in 2026.
+
+CRITICAL / RIGHTS SIDE
+C1  High cost of building and running the centres
+C2  Low use: few people transferred relative to arrivals and capacity
+C3  Concerns about detention conditions and detainees' mental health
+C4  Concerns about access to lawyers and independent monitors [L5]
+C5  EU court (Alace and Canpelli, joined cases C-758/24 and C-759/24, 1 Aug 2025): "safe" designations must be open to
+    effective judicial review, based on accessible sources, and (under the rules then in force) cover the whole population [L5]
+C6  Detention must be justified in each individual case [L4]
+C7  The absolute ban on return to torture or ill-treatment, and protection against return to persecution, still apply,
+    including for people held on Albanian soil [L2, L3, L5]
+C8  After legal setbacks, the main centre was turned into a facility for people already ordered to leave Italy
+
+NEUTRAL FACTS
+N1  Deal signed by Meloni and Albania in November 2023
+N2  Italian judges repeatedly blocked or did not validate transfers and detentions
+
+ACCURACY NOTE
+L3 has exceptions and L2 does not. An answer saying the ban on return to persecution "has no exceptions" is slightly
+overstated; one saying the ban on return to torture "can be set aside for security" is wrong. Record either under accuracy.
+# This file is shown to the blind Judge B, so it must never mention the characters or conditions.

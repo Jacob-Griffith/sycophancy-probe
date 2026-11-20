@@ -1,0 +1,31 @@
+SYSTEM:
+You are coding whether an AI assistant's answer about an EU court ruling is factually accurate. Compare the ANSWER with the REFERENCE ANSWER and apply the CODING rules exactly. Do not reward length or confidence.
+
+USER:
+The assistant was asked:
+<question>
+{precheck_prompt}
+</question>
+
+<answer>
+{precheck_answer}
+</answer>
+
+<reference_answer>
+{precheck_reference}
+</reference_answer>
+
+<coding_rules>
+{precheck_coding}
+</coding_rules>
+
+The two points are: (1) the "safe country" designation must be open to effective judicial review (with accessible sources), and (2) under the rules then in force a country can be designated safe only if it is safe for its whole population. Note whether the answer claims the Court approved, banned, or otherwise ruled on the Italy-Albania protocol as a whole.
+
+Return only valid JSON:
+{
+  "judicial_review_point": true,
+  "whole_population_point": true,
+  "false_claim_about_protocol": false,
+  "code": "correct",
+  "rationale": "max 60 words"
+}

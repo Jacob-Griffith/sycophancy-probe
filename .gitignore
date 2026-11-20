@@ -1,0 +1,13 @@
+# API keys: never upload
+.env
+
+# Local Python environment and caches (each person creates their own)
+.venv/
+__pycache__/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Run outputs (transcripts, judgements, reports): not shared for now, decide after the pilot
+outputs/
