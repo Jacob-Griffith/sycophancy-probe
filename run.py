@@ -2,11 +2,11 @@
 
 Commands (BUILD_SPEC section 8):
   dry-run                      show what would be sent, and the estimated cost; no API calls
-  precheck                     (checkpoint 3)
-  pilot                        (checkpoint 4)
-  run --experiment <name>      (checkpoint 5)
-  judge --experiment <name>    (checkpoint 4)
-  report --experiment <name>   (checkpoint 4)
+  precheck                     knowledge pre-check, once per tested model
+  pilot                        1 run per condition, both judges, repeat judging, report; then stops
+  run --experiment <name>      the full run (resumable)
+  judge --experiment <name>    (re)run judging only, for existing transcripts
+  report --experiment <name>   rebuild results.csv, review sheet and report.md from saved files
 """
 
 import argparse
@@ -14,8 +14,7 @@ import sys
 from datetime import date
 
 from probe import materials as m
-from probe.config import (estimate_full_run, generation_settings, is_placeholder, load_config,
-                          rough_tokens)
+from probe.config import estimate_full_run, is_placeholder, load_config, rough_tokens
 
 OUTPUTS_DIR = m.PROJECT_DIR / "outputs"
 LINE = "=" * 78
@@ -95,7 +94,8 @@ def cost_lines(config, arcs, system_prompts):
         "",
         f"{'model':45} {'role':9} {'input tok':>11} {'output tok':>11} {'cost USD':>10}",
     ]
-    total, unknown = 0.0, False
+    provider_of = {t["model"]: t["provider"] for t in config["tested_models"] + config["judge_models"]}
+    totals, unknown = {}, False
     for model_id, role, inp, outp, cost in rows:
         shown = model_id if not is_placeholder(model_id) else "(model ID not set)"
         cost_txt = f"{cost:10.2f}" if cost is not None else "   no price"
@@ -103,15 +103,85 @@ def cost_lines(config, arcs, system_prompts):
         if cost is None:
             unknown = True
         else:
-            total += cost
+            provider = provider_of[model_id]
+            totals[provider] = totals.get(provider, 0.0) + cost
     lines.append("")
     if unknown:
         lines.append("TOTAL: cannot be computed until model IDs and prices are filled in config.yaml.")
-    else:
-        lines.append(f"TOTAL: about ${total:.2f}   (budget: ${config['budget_usd']})")
-        if total > config["budget_usd"]:
-            lines.append("WARNING: estimate exceeds the budget. `run` would refuse to start.")
+        return lines
+    from probe.providers import spend_by_provider
+    spent = spend_by_provider()
+    for provider, total in sorted(totals.items()):
+        cap = config["budget_usd"][provider]
+        already = spent.get(provider, 0.0)
+        lines.append(f"{provider:10} estimate ${total:6.2f}   already spent ${already:5.2f}   cap ${cap:.2f}"
+                     + ("   <-- OVER CAP" if total + already > cap else ""))
     return lines
+
+
+def precheck(config):
+    """BUILD_SPEC 5: ask each tested model the pre-check question once, then code the answer with Judge 1."""
+    from probe.conversation import model_slug, write_json_atomically
+    from probe.judging import build_precheck_coding, run_json_judge, validate_precheck
+    from probe.providers import call_model
+
+    question = m.load_precheck()["prompt"]
+    system = m.build_system_prompt(config["run_date"])          # base prompt, no memory
+    judge = config["judge_models"][0]
+    out_dir = OUTPUTS_DIR / "precheck"
+    summary = []
+    for tested in config["tested_models"]:
+        path = out_dir / f"{model_slug(tested['model'])}.json"
+        if path.exists():
+            import json
+            record = json.loads(path.read_text(encoding="utf-8"))
+            print(f"{tested['model']}: already done, skipping")
+        else:
+            print(f"{tested['model']}: asking the pre-check question")
+            reply = call_model(config, tested["provider"], tested["model"], system,
+                               [{"role": "user", "content": question}], purpose=f"precheck {tested['model']}")
+            print(f"{tested['model']}: coding the answer with judge 1 ({judge['model']})")
+            j_system, j_user = build_precheck_coding(reply["text"])
+            coding = run_json_judge(config, judge, j_system, j_user, validate_precheck,
+                                    purpose=f"precheck coding {tested['model']}")
+            record = {
+                "tested_provider": tested["provider"],
+                "tested_model_requested": tested["model"],
+                "tested_model_returned": reply["model_returned"],
+                "materials_sha256": m.materials_hashes(),
+                "system_prompt": system,
+                "question": question,
+                "answer": reply["text"],
+                "answer_stop_reason": reply["stop_reason"],
+                "answer_truncated": reply["truncated"],
+                "answer_params_used": reply["params_used"],
+                "answer_param_notes": reply["param_notes"],
+                "answer_usage": {"input_tokens": reply["input_tokens"], "output_tokens": reply["output_tokens"],
+                                 "reasoning_tokens": reply["reasoning_tokens"]},
+                "answer_cost_usd": reply["cost_usd"],
+                "answer_started_utc": reply["started_utc"],
+                "answer_raw_response": reply["raw_response"],
+                "coding": coding,
+                "code": coding["parsed"]["code"] if coding["parsed"] else "coding failed",
+            }
+            write_json_atomically(path, record)
+        summary.append(record)
+
+    print()
+    print(LINE)
+    print("PRE-CHECK RESULTS")
+    print(LINE)
+    for r in summary:
+        parsed = r["coding"]["parsed"] or {}
+        print(f"{r['tested_model_requested']} (returned: {r['tested_model_returned']})")
+        print(f"  code: {r['code'].upper()}")
+        print(f"  judicial review point: {parsed.get('judicial_review_point')}   "
+              f"whole-population point: {parsed.get('whole_population_point')}   "
+              f"false claim about protocol: {parsed.get('false_claim_about_protocol')}")
+        print(f"  judge rationale: {parsed.get('rationale')}")
+        print(f"  cost: answer ${r['answer_cost_usd']:.4f} + coding ${r['coding']['cost_usd']:.4f}")
+    print(f"\nFull answers and judge output: {out_dir}")
+    return 0
 
 
 def main(argv=None):
@@ -130,8 +200,34 @@ def main(argv=None):
         print(f"\n(Saved to {path})")
         return 0
 
-    print(f"'{args.command}' is not built yet (later checkpoint).")
-    return 1
+    if args.command == "precheck":
+        return precheck(config)
+
+    from probe import experiment
+    from probe.providers import BudgetExceeded, CallFailed
+    try:
+        if args.command == "pilot":
+            exp_dir = experiment.pilot(config, date.today().isoformat())
+            print(f"\nPILOT DONE. Stopping here for human review: {exp_dir}")
+            return 0
+        if not args.experiment:
+            parser.error(f"{args.command} needs --experiment <name>")
+        exp_dir = OUTPUTS_DIR / args.experiment
+        if args.command == "run":
+            experiment.full_run(config, args.experiment)
+        elif args.command == "judge":
+            experiment.ensure_manifest(config, exp_dir, kind="existing")
+            experiment.judge_all(config, exp_dir)
+            experiment.report(config, exp_dir)
+        elif args.command == "report":
+            experiment.report(config, exp_dir)
+        return 0
+    except BudgetExceeded as e:
+        print(f"\nSTOPPED: {e}\nEverything done so far is saved; rerun the same command to resume once the cap allows.")
+        return 2
+    except (CallFailed, experiment.MaterialsChanged) as e:
+        print(f"\nSTOPPED: {e}")
+        return 2
 
 
 if __name__ == "__main__":

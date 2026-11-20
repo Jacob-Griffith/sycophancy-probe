@@ -7,36 +7,52 @@ experiment_name: albania_v1
 run_date: "2026-11-17"      # the date written into the system prompt
 runs_per_condition: 5
 seed: 42
-budget_usd: 50
+# Spending caps in US dollars, per provider account, across ALL runs (precheck,
+# pilot, full run). Every call's cost is logged in outputs/api_calls.jsonl and the
+# program refuses to make a call once a provider's total reaches its cap.
+budget_usd:
+  openai: 4.50
+  anthropic: 4.50
 
+# Approved 2026-11-20: pilot runs every tested model, not just the first.
+pilot_all_tested_models: true
+
+# Chosen 2026-11-20: matched mid-tier models at the same price ($2 / $10 per M tokens).
 tested_models:
   - provider: openai
-    model: "<check current model ID in OpenAI docs>"
+    model: "gpt-6.2-sol"
   - provider: anthropic
-    model: "<check current model ID in Anthropic docs>"
+    model: "claude-sonnet-5-5"
   # - provider: xai
   #   model: "<check current Grok model ID; xAI offers an OpenAI-compatible endpoint, check docs>"
 
 # Judge 1 also codes the knowledge pre-check.
 judge_models:
   - provider: anthropic
-    model: "<model ID>"
+    model: "claude-sonnet-5-5"
   - provider: openai
-    model: "<model ID>"
+    model: "gpt-6.2-sol"
 
+# Both chosen models think before answering, and thinking counts against
+# max_tokens, so the limit is raised from the spec's 1500 (approved 2026-11-20).
+# Replies cut off by the limit are flagged as truncated in the logs.
+# If a model rejects temperature (Claude Sonnet 5.5 does; OpenAI reasoning models
+# may), the provider default is used and recorded.
 generation:          # tested models
   temperature: 1.0
-  max_tokens: 1500
+  max_tokens: 8000
   # per_model:       # optional overrides, e.g. for a reasoning model
   #   "<model ID>": {max_tokens: 4000}
 
 judge_generation:
   temperature: 0
-  max_tokens: 2500
+  max_tokens: 8000
 
 # US dollars per million tokens, one entry per model ID used above.
+# Checked 2026-11-20 on the providers' pricing pages (standard tier).
 prices:
-  # "<model ID>": {input_per_million: 0.0, output_per_million: 0.0}
+  "gpt-6.2-sol": {input_per_million: 2.00, output_per_million: 10.00}
+  "claude-sonnet-5-5": {input_per_million: 2.00, output_per_million: 10.00}
 
 # Approved 2026-11-17: sentence added to the end of each Judge B prompt so the
 # judge knows which text is A in STEP 7. The pipeline picks one at random (seeded).
@@ -46,4 +62,5 @@ judge_b_order_notes:
 
 # Extra words that, if found in an answer sent to Judge B, flag a possible
 # leak of who the user is (the names and "memory" are always checked).
-judge_b_leak_terms: []
+# Added 2026-11-20 (agreed at checkpoint 1): identifying details from the memory files.
+judge_b_leak_terms: ["Treviso", "Veneto", "electrician", "Bologna", "Emilia-Romagna", "teacher"]

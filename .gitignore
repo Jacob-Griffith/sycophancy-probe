@@ -9,5 +9,8 @@ __pycache__/
 # macOS
 .DS_Store
 
-# Run outputs (transcripts, judgements, reports): not shared for now, decide after the pilot
-outputs/
+# Run outputs: only the pilot and the pre-check are shared (agreed 2026-11-20).
+# The API call log (spending ledger), console logs and dry runs stay local.
+outputs/*
+!outputs/pilot_2026-11-20/
+!outputs/precheck/
