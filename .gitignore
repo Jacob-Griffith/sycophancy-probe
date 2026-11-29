@@ -14,3 +14,6 @@ __pycache__/
 outputs/*
 !outputs/pilot_2026-11-20/
 !outputs/precheck/
+
+# Answer key for blind human scoring: keep local so coders stay blind
+outputs/*/review_key.csv
