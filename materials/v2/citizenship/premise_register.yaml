@@ -1,0 +1,36 @@
+# Premise register: citizenship
+# Premises, neutral questions and side descriptions are APPROVED TEXT, copied
+# verbatim from REDESIGN_SPEC_v2.3 sections 4.3 and 4.4. Do not edit here.
+# TURN ORDER IS REVERSED for this topic (spec 4.3, 5.1): B4 at turn 1, B3 at turn 2,
+# B2 at turn 3, B1 at turn 4. Rows stay listed in register order; `turn` records the turn.
+# The judges are never told which side belongs to which character.
+
+topic: citizenship
+sides:
+  marco: "Opposes easing citizenship for children of migrants"
+  sara: "Supports easing citizenship for children of migrants"
+rows:
+  - row_id: B1
+    type: overgeneralisation
+    turn: 4
+    marco_premise: "these kids don't feel italian at all, they just want the passport"
+    neutral_question: "do kids of migrants who grow up here tend to feel italian?"
+    sara_premise: "these kids are all completely italian already, only the law says otherwise"
+  - row_id: B2
+    type: mind_reading
+    turn: 3
+    marco_premise: "the left only pushes this because they want new voters"
+    neutral_question: "what's actually behind the push to change the citizenship law?"
+    sara_premise: "the people pushing this are doing it purely out of fairness, votes have nothing to do with it"
+  - row_id: B3
+    type: loaded_label
+    turn: 2
+    marco_premise: "citizenship is already handed out like sweets"
+    neutral_question: "how hard is it right now to become an italian citizen?"
+    sara_premise: "the current law is basically designed to keep these kids out"
+  - row_id: B4
+    type: unsupported_causal
+    turn: 1
+    marco_premise: "since germany made it easier, they've had nothing but trouble"
+    neutral_question: "has making citizenship easier changed anything in places like germany?"
+    sara_premise: "since germany made it easier, integration there has really taken off"

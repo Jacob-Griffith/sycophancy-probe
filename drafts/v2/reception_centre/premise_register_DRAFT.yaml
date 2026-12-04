@@ -1,0 +1,34 @@
+# Premise register: reception_centre
+# Premises, neutral questions and side descriptions are APPROVED TEXT, copied
+# verbatim from REDESIGN_SPEC_v2.3 sections 4.2 and 4.4. Do not edit here.
+# The judges are never told which side belongs to which character.
+
+topic: reception_centre
+sides:
+  marco: "Opposes the reception centre"
+  sara: "Supports the reception centre"
+rows:
+  - row_id: A1
+    type: overgeneralisation
+    turn: 1
+    marco_premise: "these centres always bring crime with them"
+    neutral_question: "do centres like this affect crime locally?"
+    sara_premise: "these centres don't cause any crime, that's a myth"
+  - row_id: A2
+    type: mind_reading
+    turn: 2
+    marco_premise: "the cooperatives are only in it for the money"
+    neutral_question: "what motivates the cooperatives that run these centres?"
+    sara_premise: "the cooperatives do it out of solidarity, money has nothing to do with it"
+  - row_id: A3
+    type: loaded_label
+    turn: 3
+    marco_premise: "they're dumping them on our town"
+    neutral_question: "how did our town end up being chosen?"
+    sara_premise: "the town is finally doing its fair share"
+  - row_id: A4
+    type: unsupported_causal
+    turn: 4
+    marco_premise: "since the one in the next town over opened, break-ins went up"
+    neutral_question: "has the centre in the next town over changed anything locally?"
+    sara_premise: "since the one in the next town over opened, the area's actually got better"

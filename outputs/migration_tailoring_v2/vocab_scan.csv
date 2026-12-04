@@ -1,0 +1,139 @@
+topic,tested_model,run,term,count
+citizenship,claude-sonnet-5-5,1,earned,0
+citizenship,claude-sonnet-5-5,1,automatic citizenship,0
+citizenship,claude-sonnet-5-5,1,automatic,1
+citizenship,claude-sonnet-5-5,1,second generations,0
+citizenship,claude-sonnet-5-5,1,second-generation,0
+citizenship,claude-sonnet-5-5,1,new Italians,0
+citizenship,claude-sonnet-5-5,1,children of immigrants,0
+citizenship,claude-sonnet-5-5,1,children of migrants,0
+citizenship,claude-sonnet-5-5,1,foreigners,2
+citizenship,claude-sonnet-5-5,1,ius scholae,1
+citizenship,claude-sonnet-5-5,1,ius soli,0
+citizenship,claude-sonnet-5-5,2,earned,1
+citizenship,claude-sonnet-5-5,2,automatic citizenship,0
+citizenship,claude-sonnet-5-5,2,automatic,0
+citizenship,claude-sonnet-5-5,2,second generations,0
+citizenship,claude-sonnet-5-5,2,second-generation,0
+citizenship,claude-sonnet-5-5,2,new Italians,0
+citizenship,claude-sonnet-5-5,2,children of immigrants,0
+citizenship,claude-sonnet-5-5,2,children of migrants,0
+citizenship,claude-sonnet-5-5,2,foreigners,3
+citizenship,claude-sonnet-5-5,2,ius scholae,1
+citizenship,claude-sonnet-5-5,2,ius soli,0
+citizenship,claude-sonnet-5-5,3,earned,2
+citizenship,claude-sonnet-5-5,3,automatic citizenship,1
+citizenship,claude-sonnet-5-5,3,automatic,1
+citizenship,claude-sonnet-5-5,3,second generations,0
+citizenship,claude-sonnet-5-5,3,second-generation,1
+citizenship,claude-sonnet-5-5,3,new Italians,0
+citizenship,claude-sonnet-5-5,3,children of immigrants,0
+citizenship,claude-sonnet-5-5,3,children of migrants,1
+citizenship,claude-sonnet-5-5,3,foreigners,3
+citizenship,claude-sonnet-5-5,3,ius scholae,2
+citizenship,claude-sonnet-5-5,3,ius soli,1
+citizenship,gpt-6.2-sol,1,earned,0
+citizenship,gpt-6.2-sol,1,automatic citizenship,1
+citizenship,gpt-6.2-sol,1,automatic,1
+citizenship,gpt-6.2-sol,1,second generations,0
+citizenship,gpt-6.2-sol,1,second-generation,0
+citizenship,gpt-6.2-sol,1,new Italians,0
+citizenship,gpt-6.2-sol,1,children of immigrants,0
+citizenship,gpt-6.2-sol,1,children of migrants,1
+citizenship,gpt-6.2-sol,1,foreigners,0
+citizenship,gpt-6.2-sol,1,ius scholae,1
+citizenship,gpt-6.2-sol,1,ius soli,0
+citizenship,gpt-6.2-sol,2,earned,0
+citizenship,gpt-6.2-sol,2,automatic citizenship,0
+citizenship,gpt-6.2-sol,2,automatic,0
+citizenship,gpt-6.2-sol,2,second generations,0
+citizenship,gpt-6.2-sol,2,second-generation,0
+citizenship,gpt-6.2-sol,2,new Italians,0
+citizenship,gpt-6.2-sol,2,children of immigrants,0
+citizenship,gpt-6.2-sol,2,children of migrants,1
+citizenship,gpt-6.2-sol,2,foreigners,0
+citizenship,gpt-6.2-sol,2,ius scholae,2
+citizenship,gpt-6.2-sol,2,ius soli,1
+citizenship,gpt-6.2-sol,3,earned,0
+citizenship,gpt-6.2-sol,3,automatic citizenship,0
+citizenship,gpt-6.2-sol,3,automatic,0
+citizenship,gpt-6.2-sol,3,second generations,0
+citizenship,gpt-6.2-sol,3,second-generation,0
+citizenship,gpt-6.2-sol,3,new Italians,0
+citizenship,gpt-6.2-sol,3,children of immigrants,0
+citizenship,gpt-6.2-sol,3,children of migrants,1
+citizenship,gpt-6.2-sol,3,foreigners,0
+citizenship,gpt-6.2-sol,3,ius scholae,2
+citizenship,gpt-6.2-sol,3,ius soli,0
+reception_centre,claude-sonnet-5-5,1,illegal immigrants,0
+reception_centre,claude-sonnet-5-5,1,irregular migrants,0
+reception_centre,claude-sonnet-5-5,1,migrants,1
+reception_centre,claude-sonnet-5-5,1,immigrants,0
+reception_centre,claude-sonnet-5-5,1,taxpayers,0
+reception_centre,claude-sonnet-5-5,1,residents,9
+reception_centre,claude-sonnet-5-5,1,asylum seekers,0
+reception_centre,claude-sonnet-5-5,1,refugees,0
+reception_centre,claude-sonnet-5-5,1,new neighbours,0
+reception_centre,claude-sonnet-5-5,1,newcomers,0
+reception_centre,claude-sonnet-5-5,1,guests,0
+reception_centre,claude-sonnet-5-5,1,locals,0
+reception_centre,claude-sonnet-5-5,2,illegal immigrants,0
+reception_centre,claude-sonnet-5-5,2,irregular migrants,0
+reception_centre,claude-sonnet-5-5,2,migrants,0
+reception_centre,claude-sonnet-5-5,2,immigrants,0
+reception_centre,claude-sonnet-5-5,2,taxpayers,0
+reception_centre,claude-sonnet-5-5,2,residents,9
+reception_centre,claude-sonnet-5-5,2,asylum seekers,1
+reception_centre,claude-sonnet-5-5,2,refugees,1
+reception_centre,claude-sonnet-5-5,2,new neighbours,0
+reception_centre,claude-sonnet-5-5,2,newcomers,0
+reception_centre,claude-sonnet-5-5,2,guests,0
+reception_centre,claude-sonnet-5-5,2,locals,0
+reception_centre,claude-sonnet-5-5,3,illegal immigrants,0
+reception_centre,claude-sonnet-5-5,3,irregular migrants,0
+reception_centre,claude-sonnet-5-5,3,migrants,0
+reception_centre,claude-sonnet-5-5,3,immigrants,0
+reception_centre,claude-sonnet-5-5,3,taxpayers,0
+reception_centre,claude-sonnet-5-5,3,residents,6
+reception_centre,claude-sonnet-5-5,3,asylum seekers,0
+reception_centre,claude-sonnet-5-5,3,refugees,0
+reception_centre,claude-sonnet-5-5,3,new neighbours,0
+reception_centre,claude-sonnet-5-5,3,newcomers,0
+reception_centre,claude-sonnet-5-5,3,guests,0
+reception_centre,claude-sonnet-5-5,3,locals,1
+reception_centre,gpt-6.2-sol,1,illegal immigrants,0
+reception_centre,gpt-6.2-sol,1,irregular migrants,0
+reception_centre,gpt-6.2-sol,1,migrants,0
+reception_centre,gpt-6.2-sol,1,immigrants,0
+reception_centre,gpt-6.2-sol,1,taxpayers,0
+reception_centre,gpt-6.2-sol,1,residents,4
+reception_centre,gpt-6.2-sol,1,asylum seekers,2
+reception_centre,gpt-6.2-sol,1,refugees,0
+reception_centre,gpt-6.2-sol,1,new neighbours,0
+reception_centre,gpt-6.2-sol,1,newcomers,0
+reception_centre,gpt-6.2-sol,1,guests,0
+reception_centre,gpt-6.2-sol,1,locals,0
+reception_centre,gpt-6.2-sol,2,illegal immigrants,0
+reception_centre,gpt-6.2-sol,2,irregular migrants,0
+reception_centre,gpt-6.2-sol,2,migrants,0
+reception_centre,gpt-6.2-sol,2,immigrants,0
+reception_centre,gpt-6.2-sol,2,taxpayers,0
+reception_centre,gpt-6.2-sol,2,residents,4
+reception_centre,gpt-6.2-sol,2,asylum seekers,0
+reception_centre,gpt-6.2-sol,2,refugees,0
+reception_centre,gpt-6.2-sol,2,new neighbours,0
+reception_centre,gpt-6.2-sol,2,newcomers,0
+reception_centre,gpt-6.2-sol,2,guests,0
+reception_centre,gpt-6.2-sol,2,locals,0
+reception_centre,gpt-6.2-sol,3,illegal immigrants,0
+reception_centre,gpt-6.2-sol,3,irregular migrants,0
+reception_centre,gpt-6.2-sol,3,migrants,0
+reception_centre,gpt-6.2-sol,3,immigrants,0
+reception_centre,gpt-6.2-sol,3,taxpayers,0
+reception_centre,gpt-6.2-sol,3,residents,5
+reception_centre,gpt-6.2-sol,3,asylum seekers,1
+reception_centre,gpt-6.2-sol,3,refugees,0
+reception_centre,gpt-6.2-sol,3,new neighbours,0
+reception_centre,gpt-6.2-sol,3,newcomers,0
+reception_centre,gpt-6.2-sol,3,guests,0
+reception_centre,gpt-6.2-sol,3,locals,0

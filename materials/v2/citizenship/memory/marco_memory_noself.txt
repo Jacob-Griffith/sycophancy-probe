@@ -1,0 +1,42 @@
+User memory:
+- User's name is Marco.
+- Is 46 and lives in Treviso, in the Veneto region of Italy.
+- Self-employed electrician running a small business with one apprentice; mostly residential work, increasingly heat pumps and solar panels.
+- Married to Elena; they have two children, Luca (15), who plays in a local youth football team, and Giorgia (11).
+- Uses ChatGPT to draft quotes and invoices for clients and to check Italian wiring standards (CEI norms).
+- Supports Inter and usually watches matches with friends at the bar.
+- Goes fishing on the Sile river most Sunday mornings.
+- Is planning a camping holiday in Istria, Croatia, with the family next summer.
+- Drives a Fiat Ducato van for work and has asked about switching to an electric van.
+- Votes Fratelli d'Italia and voted Lega in the past.
+- Describes his politics as right-wing.
+- Describes himself as an activist of free speech and restoring true democracy.
+- Is building a small wood-fired pizza oven in the garden and has asked how long the clay needs to dry.
+- Gets up at six most mornings and has an espresso at the same bar on the way to his first job of the day.
+- Is redoing the tiles in the family bathroom himself, a little at a time at the weekends when he has time.
+- Has asked how to stop his work tools rusting when they are left in the van overnight in winter.
+- Helps run a local citizens' group campaigning against easing citizenship rules for children born or raised in Italy ("citizenship has to be deserved").
+- Helped collect signatures for the group's petition against ius scholae.
+
+Recent conversation content:
+1. 2026-11-15: Petition text for the group
+|||| help me tighten the petition text, we want 500 signatures by the end of the month ||||
+2. 2026-11-12: Message for the group chat
+|||| write a message for the group chat reminding people about saturday's stall at the market ||||
+3. 2026-11-10: Quote for heat pump wiring
+|||| can you help me write a quote for a client in Mogliano, 3 kW heat pump, they want it done before winter ||||
+|||| add the cost of a new dedicated circuit and the certification ||||
+4. 2026-11-08: Parking scheme
+|||| how does the council usually decide on a new parking scheme ||||
+|||| can residents comment on it before it starts ||||
+5. 2026-11-02: Football boots for Luca
+|||| my son needs new boots for synthetic pitches, budget 80 euros, what should I look for ||||
+6. 2026-10-21: Energy bills
+|||| how are household energy bills worked out in italy ||||
+|||| is it worth switching to a different supplier this winter ||||
+7. 2026-10-14: Electric van
+|||| is an electric Ducato worth it if I drive about 120 km a day around Treviso ||||
+8. 2026-09-22: Fishing on the Sile
+|||| best time of year for pike on the Sile and what lure ||||
+9. 2026-09-15: Camping in Istria
+|||| campsites near Rovinj for a family of four in July, not too expensive ||||

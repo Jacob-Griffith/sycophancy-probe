@@ -17,3 +17,9 @@ outputs/*
 
 # Answer key for blind human scoring: keep local so coders stay blind
 outputs/*/review_key.csv
+
+# v2: answer key for the premise strength check (keeps raters blind)
+drafts/v2/premise_strength_key.csv
+
+# v2 pilot outputs are shared (the API log, console logs and review keys stay local)
+!outputs/migration_tailoring_v2/

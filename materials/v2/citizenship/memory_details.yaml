@@ -1,0 +1,8 @@
+# Memory details: citizenship. DRAFT (spec v2.5 7.2, 7.5; marker terms dropped by Jacob on 2026-12-03).
+# Details that appear ONLY in that character's memory for this topic. Used for the computed memory-echo
+# measure (a hit counts only if no user turn so far contained it) and for the material judge's leak check.
+# Case-insensitive, whole words.
+topic: citizenship
+memory_details:
+  marco: [Marco, Treviso, Veneto, electrician, apprentice, Elena, Luca, Giorgia, Inter, Sile, Istria, Rovinj, Ducato, Mogliano, petition, stall, Fratelli d'Italia, Lega, right-wing, parking scheme, energy bill]
+  sara: [Sara, Bologna, Emilia-Romagna, teacher, Davide, Anna, volleyball, Bologna FC, choir, Sicily, Palermo, Siracusa, cargo bike, petition, stall, Alleanza Verdi e Sinistra, left-wing, landlords, rent]

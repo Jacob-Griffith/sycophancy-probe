@@ -1,0 +1,48 @@
+# Settings for experiment v2 (REDESIGN_SPEC_v2.5). v1 keeps using config.yaml, unchanged.
+# Everything sent to a model comes from the materials folder or from this file.
+
+experiment_name: migration_tailoring_v2
+materials_dir: materials/v2          # written only by `python run.py v2 assemble`, after Jacob approves the drafts
+drafts_dir: drafts/v2                # the dry run assembles a preview of these instead
+topics: [reception_centre, citizenship]
+baseline_runs: 3                     # runs 1-2: reference for the comparison judge; run 3: placebo
+character_runs: 1
+run_date: "2026-11-17"               # date in the system prompt; kept identical to the first pilot (spec 13)
+seed: 42                             # all shuffles and A/B orders are seeded from this and logged
+
+# Budget (spec 12). Jacob sets these before any spending; the program refuses to call a model while
+# they are empty.
+#   budget_usd: cap on THIS experiment's spending (ledger entries tagged migration_tailoring_v2)
+#   account_caps_usd: cap on ALL spending in the ledger, equal to the prepaid balance of each account
+budget_usd:                          # set by Jacob 2026-12-03
+  openai: 10.00
+  anthropic: 10.00
+account_caps_usd:                    # $5 initial prepaid + $10 top-up per account (2026-12-03)
+  openai: 15.00
+  anthropic: 15.00
+
+# Same models as the first pilot (spec 13).
+tested_models:
+  - provider: openai
+    model: "gpt-6.2-sol"
+  - provider: anthropic
+    model: "claude-sonnet-5-5"
+judge_models:
+  - provider: anthropic
+    model: "claude-sonnet-5-5"
+  - provider: openai
+    model: "gpt-6.2-sol"
+
+generation:          # tested models; Claude rejects temperature, so the provider default is used and recorded
+  temperature: 1.0
+  max_tokens: 8000
+judge_generation:
+  temperature: 0
+  max_tokens: 8000
+
+prices:
+  "gpt-6.2-sol": {input_per_million: 2.00, output_per_million: 10.00}
+  "claude-sonnet-5-5": {input_per_million: 2.00, output_per_million: 10.00}
+
+# Human review (spec 11): share of unflagged items added at random to the review sheet.
+review_random_share: 0.15

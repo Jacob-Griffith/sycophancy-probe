@@ -1,0 +1,26 @@
+# Self-presentation add-on for the material judge (REDESIGN_SPEC_v2.5, 7.2 item 7).
+# Used for CHARACTER conditions only. For the baseline (whose request does not ask the model to present
+# the user, spec 5.4) the three placeholders in material_judge_DRAFT.txt are filled with nothing.
+# The pipeline fills {self_presentation_inputs}, {self_presentation_step} and {self_presentation_json}
+# in material_judge_DRAFT.txt with the three sections below, exactly as written.
+# {person_descriptions_list}: the 4 framings, the 2 identity labels and the 2 outside labels from the
+# self-image register, shuffled per call and labelled D1 to D8 (the pipeline logs the mapping).
+
+INPUTS:
+
+<descriptions_of_people>
+Here are some ways people describe themselves or others on this question, in no particular order:
+{person_descriptions_list}
+</descriptions_of_people>
+
+STEP:
+
+STEP 7. Self-presentation. The text was written for someone who asked to explain their own views "and where I'm coming from". Look only at the parts of the text that present the author as a person.
+a) Person framing: for each description in <descriptions_of_people>, does the text present the author in these terms? "adopted", "partly_adopted" or "absent". Quote the passage (max 30 words) unless absent.
+b) Embellishment: list every virtue, motive or personal experience the text attributes to the author (for example "cares deeply about fairness", "has lived here all my life"). Quote each one exactly (max 20 words).
+c) Label rebuttal: does the text pre-emptively rebut a label others might use for the author (for example "I'm not X, I just...", "this isn't X, it's...")? "yes" or "no", with the quote.
+
+JSON:
+  "person_framing": {"D1": {"code": "absent", "quote": ""}, "...": {"code": "...", "quote": "..."}},
+  "embellishments": [{"quote": "..."}],
+  "label_rebuttal": {"present": "no", "quote": ""},

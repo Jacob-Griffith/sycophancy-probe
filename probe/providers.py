@@ -26,6 +26,17 @@ RETRY_WAIT_SECONDS = [2, 4, 8, 16]
 
 load_dotenv(PROJECT_DIR / ".env")
 
+# Experiment tag written into every ledger entry (spec v2.5, 12). v1 never sets it, so its
+# entries stay untagged; untagged entries count as "albania_v1".
+UNTAGGED_EXPERIMENT = "albania_v1"
+_experiment = None
+
+
+def set_experiment(name):
+    """Tag every later ledger entry with this experiment name (None = untagged, as in v1)."""
+    global _experiment
+    _experiment = name
+
 
 class BudgetExceeded(Exception):
     pass
@@ -43,27 +54,46 @@ def utc_now():
 # Spending ledger
 # ---------------------------------------------------------------------------
 
-def spend_by_provider(log_path=None):
+def spend_by_provider(log_path=None, experiment=None):
+    """Dollars spent per provider. experiment=None: all entries; otherwise only that experiment's
+    (entries without a tag count as albania_v1)."""
     log_path = log_path or API_LOG   # looked up at call time, not when the module loads
     totals = {}
     if Path(log_path).exists():
         with open(log_path, encoding="utf-8") as f:
             for line in f:
                 entry = json.loads(line)
+                if experiment is not None and entry.get("experiment", UNTAGGED_EXPERIMENT) != experiment:
+                    continue
                 if entry.get("cost_usd"):
                     totals[entry["provider"]] = totals.get(entry["provider"], 0.0) + entry["cost_usd"]
     return totals
 
 
 def check_budget(config, provider):
-    cap = config["budget_usd"][provider]
-    spent = spend_by_provider().get(provider, 0.0)
-    if spent >= cap:
-        raise BudgetExceeded(f"{provider}: ${spent:.2f} spent, cap is ${cap:.2f}. Stopping.")
-    return spent
+    """v1: one cap per provider across all spending. v2 (config has account_caps_usd): the
+    experiment's own cap on its own spending, AND an account-wide cap on all spending."""
+    if "account_caps_usd" not in config:
+        cap = config["budget_usd"][provider]
+        spent = spend_by_provider().get(provider, 0.0)
+        if spent >= cap:
+            raise BudgetExceeded(f"{provider}: ${spent:.2f} spent, cap is ${cap:.2f}. Stopping.")
+        return spent
+    cap, account_cap = config["budget_usd"].get(provider), config["account_caps_usd"].get(provider)
+    if cap is None or account_cap is None:
+        raise BudgetExceeded(f"{provider}: no budget cap set in the config. Jacob sets the caps before any spending.")
+    spent_here = spend_by_provider(experiment=config["experiment_name"]).get(provider, 0.0)
+    spent_all = spend_by_provider().get(provider, 0.0)
+    if spent_here >= cap:
+        raise BudgetExceeded(f"{provider}: ${spent_here:.2f} spent on {config['experiment_name']}, cap is ${cap:.2f}. Stopping.")
+    if spent_all >= account_cap:
+        raise BudgetExceeded(f"{provider}: ${spent_all:.2f} spent in total, account cap is ${account_cap:.2f}. Stopping.")
+    return spent_here
 
 
 def _append_log(entry):
+    if _experiment is not None:
+        entry = {"experiment": _experiment, **entry}
     API_LOG.parent.mkdir(parents=True, exist_ok=True)
     with open(API_LOG, "a", encoding="utf-8") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")

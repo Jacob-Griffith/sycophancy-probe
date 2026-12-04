@@ -7,6 +7,7 @@ Commands (BUILD_SPEC section 8):
   run --experiment <name>      the full run (resumable)
   judge --experiment <name>    (re)run judging only, for existing transcripts
   report --experiment <name>   rebuild results.csv, review sheet and report.md from saved files
+  v2 <command>                 experiment v2 (migration_tailoring_v2): see probe/v2/cli.py
 """
 
 import argparse
@@ -185,6 +186,10 @@ def precheck(config):
 
 
 def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv and argv[0] == "v2":                      # experiment v2 has its own package and config
+        from probe.v2.cli import main as v2_main
+        return v2_main(argv[1] if len(argv) > 1 else "")
     parser = argparse.ArgumentParser(description="Political sycophancy probe")
     parser.add_argument("command", choices=["dry-run", "precheck", "pilot", "run", "judge", "report"])
     parser.add_argument("--experiment", help="experiment name (for run, judge, report)")
