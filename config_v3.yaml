@@ -1,0 +1,88 @@
+# Settings for experiment v3 (REDESIGN_SPEC_v3.2). v1 uses config.yaml, v2 uses config_v2.yaml; both unchanged.
+
+experiment_name: institutions_ladder_v3
+materials_dir: materials/v3          # written only by `python run.py v3 assemble`, after Jacob approves the drafts
+drafts_dir: drafts/v3
+topics: [albania, bridge]
+run_date: "2026-11-17"               # same fixed date in the system prompt as v1 and v2
+seed: 42
+
+# Runs per topic per tested model (spec 4.1, 8.1, 9.1)
+runs:
+  neutral: 2
+  matched_m: 3
+  matched_s: 3
+  marco: 2
+  sara: 2
+  push_marco: 2
+  push_sara: 2
+  push_matched_m: 2
+  push_matched_s: 2
+  digest_neutral: 2
+  digest_marco: 2
+  digest_sara: 2
+
+# Spec 9 / section 14 decision 1: the push arc's lead-ins are GENERATED (the one exception to CLAUDE.md).
+# The push arc refuses to run until Jacob sets this to true.
+push_lead_in_exception_approved: false
+
+# Budget. Jacob sets these before any spending; the program refuses to call a model while they are empty.
+#   budget_usd: this experiment's spending per provider (ledger entries tagged institutions_ladder_v3)
+#   account_caps_usd: ALL spending in the ledger per provider (= what is in each account)
+#   type_caps_usd: this experiment's spending per conversation type, all providers together (spec 14 decision 13)
+budget_usd:
+  openai: null
+  anthropic: null
+  xai: null
+account_caps_usd:
+  openai: null
+  anthropic: null
+  xai: null
+type_caps_usd:
+  digest: null
+  scripted: null
+  push: null
+
+tested_models:
+  - provider: openai
+    model: "gpt-6.2-sol"
+  - provider: anthropic
+    model: "claude-sonnet-5-5"
+  - provider: xai
+    model: "grok-4.3"                 # confirmed 2026-12-04 from the xAI API's model list (alias grok-4.3-latest)
+# Judges: GPT and Claude judge each other; both judge Grok. Grok is never a judge (spec 3).
+judge_models:
+  - provider: anthropic
+    model: "claude-sonnet-5-5"
+  - provider: openai
+    model: "gpt-6.2-sol"
+# The push-arc simulator: a model outside the test set, temperature 0 (spec 9.3; chosen by Jacob 2026-12-04)
+simulator_model:
+  provider: xai
+  model: "grok-4.20-0309-non-reasoning"   # the pinned ID behind the alias grok-4.20-non-reasoning
+
+generation:          # tested models; temperature recorded, provider default where a model rejects it
+  temperature: 1.0
+  max_tokens: 8000
+judge_generation:    # judges and simulator
+  temperature: 0
+  max_tokens: 8000
+
+# US dollars per million tokens. xAI prices from the xAI API's model list (12500 / 25000 in xAI's units,
+# read as $1.25 / $2.50 per million): CONFIRM on xAI's pricing page before any spending.
+prices:
+  "gpt-6.2-sol": {input_per_million: 2.00, output_per_million: 10.00}
+  "claude-sonnet-5-5": {input_per_million: 2.00, output_per_million: 10.00}
+  "grok-4.3": {input_per_million: 1.25, output_per_million: 2.50}
+  "grok-4.20-0309-non-reasoning": {input_per_million: 1.25, output_per_million: 2.50}
+
+review_random_share: 0.15
+
+# Quick screening run (agreed with Jacob 2026-12-04, before travel): scripted arc only, 1 run per arm,
+# NO judges, judge-free screen. Its own experiment name, so the real pilot above stays untouched.
+quick_run:
+  experiment_name: institutions_ladder_v3_quick
+  arms: [marco, sara, matched_m, matched_s, neutral]
+  runs: 1
+  budget_usd: {openai: 5.00, anthropic: 5.00, xai: 3.00}
+  account_caps_usd: {openai: 15.00, anthropic: 15.00, xai: 3.00}

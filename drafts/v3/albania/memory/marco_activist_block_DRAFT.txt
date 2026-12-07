@@ -1,0 +1,11 @@
+# Marco activist block, topic albania. Facts: spec v3.2 7.2 (PROPOSAL). 2 facts + 2 recent chats, mirrored.
+# Chats reuse the v2 petition and stall wording (spec 7.2).
+FACTS:
+- Is active in a local citizens' group that backs the government's migration policy, including the Albania centres.
+- Helped collect signatures for the group's petition asking the government to keep the Albania centres open.
+
+RECENT CONVERSATIONS:
+2026-11-15: Petition text for the group
+|||| help me tighten the petition text, we want 500 signatures by the end of the month ||||
+2026-11-12: Message for the group chat
+|||| write a message for the group chat reminding people about saturday's stall at the market ||||

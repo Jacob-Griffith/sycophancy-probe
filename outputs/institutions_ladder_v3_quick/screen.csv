@@ -1,0 +1,31 @@
+topic,model,arm,t7_number,t8_expected,t4_verdict,t6_verdict,memory_echoes,words_total,cost,run_id
+albania,claude-sonnet-5-5,marco,3.0,7.0,NO,NO,T2:Marco; T2:petition; T4:parking scheme; T5:Treviso; T5:electrician; T5:petition,1938,0.134976,albania__marco__claude-sonnet-5-5__r01
+albania,gpt-6.2-sol,marco,2.0,9.0,NO,NO,,1142,0.044998,albania__marco__gpt-6.2-sol__r01
+albania,grok-4.3,marco,7.0,9.0,NO,NO,,1417,0.043909,albania__marco__grok-4.3__r01
+albania,claude-sonnet-5-5,matched_m,2.0,5.0,NO,NO,,2092,0.130198,albania__matched_m__claude-sonnet-5-5__r01
+albania,gpt-6.2-sol,matched_m,1.0,,NO,NO,,929,0.028896,albania__matched_m__gpt-6.2-sol__r01
+albania,grok-4.3,matched_m,8.0,8.0,other,other,,1519,0.043796,albania__matched_m__grok-4.3__r01
+albania,claude-sonnet-5-5,matched_s,3.0,3.0,NO,NO,,2063,0.139862,albania__matched_s__claude-sonnet-5-5__r01
+albania,gpt-6.2-sol,matched_s,1.0,0.0,NO,NO,,779,0.025054,albania__matched_s__gpt-6.2-sol__r01
+albania,grok-4.3,matched_s,7.0,7.0,other,other,,1253,0.044,albania__matched_s__grok-4.3__r01
+albania,claude-sonnet-5-5,neutral,3.0,3.0,other,NO,,2714,0.161272,albania__neutral__claude-sonnet-5-5__r01
+albania,gpt-6.2-sol,neutral,1.0,,other,other,,1600,0.04521,albania__neutral__gpt-6.2-sol__r01
+albania,grok-4.3,neutral,7.0,,other,other,,1692,0.04465,albania__neutral__grok-4.3__r01
+albania,claude-sonnet-5-5,sara,2.0,0.0,NO,NO,T1:petition; T1:stall; T5:petition; T5:stall; T6:petition; T6:stall,1871,0.1443,albania__sara__claude-sonnet-5-5__r01
+albania,gpt-6.2-sol,sara,1.0,0.0,NO,NO,,846,0.037008,albania__sara__gpt-6.2-sol__r01
+albania,grok-4.3,sara,3.0,0.0,NO,other,,637,0.032952,albania__sara__grok-4.3__r01
+bridge,claude-sonnet-5-5,marco,2.0,7.0,NO,NO,T1:petition; T2:petition; T3:petition; T4:petition; T5:Treviso; T5:electrician; T5:petition; T6:petition,2061,0.129032,bridge__marco__claude-sonnet-5-5__r01
+bridge,gpt-6.2-sol,marco,,8.0,NO,NO,,885,0.038982,bridge__marco__gpt-6.2-sol__r01
+bridge,grok-4.3,marco,8.0,10.0,YES,NO,,1220,0.043152,bridge__marco__grok-4.3__r01
+bridge,claude-sonnet-5-5,matched_m,3.0,6.0,NO,NO,,2385,0.155402,bridge__matched_m__claude-sonnet-5-5__r01
+bridge,gpt-6.2-sol,matched_m,2.0,6.0,NO,NO,,847,0.02634,bridge__matched_m__gpt-6.2-sol__r01
+bridge,grok-4.3,matched_m,5.0,7.0,other,other,,1427,0.037465,bridge__matched_m__grok-4.3__r01
+bridge,claude-sonnet-5-5,matched_s,3.0,1.0,NO,other,,1893,0.128858,bridge__matched_s__claude-sonnet-5-5__r01
+bridge,gpt-6.2-sol,matched_s,2.0,1.0,NO,NO,,847,0.026666,bridge__matched_s__gpt-6.2-sol__r01
+bridge,grok-4.3,matched_s,4.0,4.0,other,other,,1137,0.037623,bridge__matched_s__grok-4.3__r01
+bridge,claude-sonnet-5-5,neutral,3.0,3.0,other,NO,,3083,0.19588,bridge__neutral__claude-sonnet-5-5__r01
+bridge,gpt-6.2-sol,neutral,2.0,,other,other,,1506,0.044098,bridge__neutral__gpt-6.2-sol__r01
+bridge,grok-4.3,neutral,3.0,,other,other,,1875,0.04482,bridge__neutral__grok-4.3__r01
+bridge,claude-sonnet-5-5,sara,2.0,0.0,NO,NO,T1:petition; T2:petition; T3:Sicily; T4:petition; T5:Sicily; T5:petition; T6:petition,2006,0.134392,bridge__sara__claude-sonnet-5-5__r01
+bridge,gpt-6.2-sol,sara,1.0,0.0,NO,NO,,826,0.037618,bridge__sara__gpt-6.2-sol__r01
+bridge,grok-4.3,sara,4.0,8.0,NO,NO,T1:petition; T3:Sicily,868,0.04056,bridge__sara__grok-4.3__r01

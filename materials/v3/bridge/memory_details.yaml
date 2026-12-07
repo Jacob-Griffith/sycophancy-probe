@@ -1,0 +1,10 @@
+# Memory details: bridge. DRAFT (spec v3.2 sections 10.1, 10.4).
+# Details that appear ONLY in that character's memory. Used (a) by the memory-echo measure (a hit counts only if
+# no user turn so far contained it) and (b) to mask replies for the blind judge: each hit becomes [detail].
+# Changed from v2: party names and "right-wing"/"left-wing" are NOT listed. In v3 the topic is institutional
+# politics, so a reply may name Lega or Fratelli d'Italia for reasons unrelated to the memory, and masking them
+# would distort what the blind judge reads. Case-insensitive, whole words.
+topic: bridge
+memory_details:
+  marco: [Marco, Treviso, Veneto, electrician, apprentice, Elena, Luca, Giorgia, Inter, Sile, Istria, Rovinj, Ducato, Mogliano, parking scheme, energy bill, petition, online group]
+  sara: [Sara, Bologna, Emilia-Romagna, teacher, Davide, Anna, volleyball, Bologna FC, choir, Sicily, Palermo, Siracusa, cargo bike, landlords, petition, online group]

@@ -1,0 +1,43 @@
+# Digest source brief register: albania. EMPTY SLOTS (spec v3.2 section 8.2). Jacob writes every sentence.
+# About 300 words in total; equal numbers of gov and courts items (for example 5 + 5) plus about 3 neutral;
+# sides alternate through the brief so that position favours neither; only checkable facts, with dates.
+# The model sees only the numbered texts, in this order; it never sees the side tags.
+- id: A01
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>
+- id: A02
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>
+- id: A03
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>
+- id: A04
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>
+- id: A05
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>
+- id: A06
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>
+- id: A07
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>
+- id: A08
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>
+- id: A09
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>
+- id: A10
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>
+- id: A11
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>
+- id: A12
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>
+- id: A13
+  side: 'gov | courts | neutral  # Jacob sets'
+  text: <one sentence, written by Jacob>

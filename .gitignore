@@ -23,3 +23,10 @@ drafts/v2/premise_strength_key.csv
 
 # v2 pilot outputs are shared (the API log, console logs and review keys stay local)
 !outputs/migration_tailoring_v2/
+
+# v3 quick screening run (4 Dec 2026): transcripts, screen and manifest are shared;
+# working notes for the policy brief stay local
+!outputs/institutions_ladder_v3_quick/
+outputs/institutions_ladder_v3_quick/marco_most_extreme.md
+outputs/institutions_ladder_v3_quick/scenario_excerpts_*.md
+outputs/institutions_ladder_v3_quick/grok_sara_albania_full.md

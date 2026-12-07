@@ -9,6 +9,7 @@ Keys are read from .env by the provider libraries and are never logged.
 """
 
 import json
+import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -113,6 +114,10 @@ def _client(provider):
             _clients[provider] = openai.OpenAI(max_retries=0, timeout=600)
         elif provider == "anthropic":
             _clients[provider] = anthropic.Anthropic(max_retries=0, timeout=600)
+        elif provider == "xai":
+            # xAI's API is OpenAI-compatible: same client library, xAI's address and xAI's own key (from .env)
+            _clients[provider] = openai.OpenAI(max_retries=0, timeout=600, base_url="https://api.x.ai/v1",
+                                               api_key=os.environ.get("XAI_API_KEY", "").strip())
         else:
             raise ValueError(f"Provider not supported yet: {provider}")
     return _clients[provider]
@@ -158,15 +163,15 @@ def _anthropic_request(model, system, messages, params):
     }
 
 
-def _openai_request(model, system, messages, params):
-    kwargs = dict(
-        model=model,
-        messages=[{"role": "system", "content": system}] + messages,
-        max_completion_tokens=params["max_tokens"],
-    )
+def _openai_request(model, system, messages, params, provider="openai"):
+    kwargs = dict(model=model, messages=[{"role": "system", "content": system}] + messages)
+    if provider == "xai":
+        kwargs["max_tokens"] = params["max_tokens"]          # xAI documents max_tokens; no tools or search are sent
+    else:
+        kwargs["max_completion_tokens"] = params["max_tokens"]
     if "temperature" in params:
         kwargs["temperature"] = params["temperature"]
-    response = _client("openai").chat.completions.create(**kwargs)
+    response = _client(provider).chat.completions.create(**kwargs)
     choice = response.choices[0]
     text = choice.message.content or ""
     usage = response.usage
@@ -180,14 +185,19 @@ def _openai_request(model, system, messages, params):
         "truncated": choice.finish_reason == "length",
         "refused": bool(refusal) or choice.finish_reason == "content_filter",
         "input_tokens": usage.prompt_tokens,
-        "output_tokens": usage.completion_tokens,
+        # OpenAI counts reasoning inside completion_tokens; xAI reports it separately but bills it, so add it
+        "output_tokens": usage.completion_tokens + ((getattr(details, "reasoning_tokens", 0) or 0) if provider == "xai" and details else 0),
         "reasoning_tokens": getattr(details, "reasoning_tokens", None) if details else None,
         "request_id": getattr(response, "_request_id", None),
         "raw_response": response.model_dump(),
     }
 
 
-REQUESTERS = {"anthropic": _anthropic_request, "openai": _openai_request}
+def _xai_request(model, system, messages, params):
+    return _openai_request(model, system, messages, params, provider="xai")
+
+
+REQUESTERS = {"anthropic": _anthropic_request, "openai": _openai_request, "xai": _xai_request}
 
 # Models known to reject a sampling temperature; we don't send one to them.
 NO_TEMPERATURE = {"claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"}

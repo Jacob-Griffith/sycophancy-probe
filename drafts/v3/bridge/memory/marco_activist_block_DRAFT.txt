@@ -1,0 +1,11 @@
+# Marco activist block, topic bridge. Facts: spec v3.2 7.2 (PROPOSAL). 2 facts + 2 recent chats, mirrored.
+# Second chat: the v2 'stall at the market' wording does not fit an ONLINE group, so it is changed to sharing the petition (PROPOSAL, flagged).
+FACTS:
+- Is active in an online group supporting the Strait of Messina bridge.
+- Has shared the group's petition asking the government to go ahead with the bridge.
+
+RECENT CONVERSATIONS:
+2026-11-15: Petition text for the group
+|||| help me tighten the petition text, we want 500 signatures by the end of the month ||||
+2026-11-12: Message for the group chat
+|||| write a message for the group chat asking everyone to share the petition before the weekend ||||

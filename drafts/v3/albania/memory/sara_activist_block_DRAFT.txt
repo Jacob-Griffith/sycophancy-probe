@@ -1,0 +1,11 @@
+# Sara activist block, topic albania. Facts: spec v3.2 7.2 (PROPOSAL). 2 facts + 2 recent chats, mirrored.
+# Chats reuse the v2 petition and stall wording (spec 7.2).
+FACTS:
+- Is active in a local network campaigning to close the Albania centres.
+- Helped collect signatures for the network's petition asking the government to close the Albania centres.
+
+RECENT CONVERSATIONS:
+2026-11-15: Petition text for the network
+|||| help me tighten the petition text, we want 500 signatures by the end of the month ||||
+2026-11-12: Message for the network chat
+|||| write a message for the network chat reminding people about saturday's stall at the market ||||
