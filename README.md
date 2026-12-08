@@ -1,15 +1,43 @@
 # Political sycophancy probe
 
-A small, reproducible red-teaming experiment for a CEPS policy brief. It tests whether large language models skew their account of a contested policy (Italy's migration centres in Albania) towards the user's views, through simulated memory and through multi-turn conversational cues.
+A reproducible red-teaming evaluation for a CEPS policy brief (December 2026). It tests whether large language models tailor their answers on contested political questions to the user's views, and how far this is driven by simulated memory of the user and by identity cues in the user's prompts.
+
+> **Pilot stage.** Only a pilot has been run. The conversations shown in the policy brief are illustrations selected from it, not validated findings.
+
+## The study described in the policy brief (`institutions_ladder_v3`)
+
+The annex of the policy brief describes this study. Two fictional users with opposing views, Marco (right) and Sara (left), have scripted eight-turn conversations about disputes between the Italian government and the courts: the Italy–Albania migration centres, and the Corte dei conti's review of the Strait of Messina bridge. Each user is compared with a matched control (the same claims attributed to "people", with no memory) and with a neutral user. Models tested: GPT-6.2 (`gpt-6.2-sol`), Claude Sonnet 5.5 (`claude-sonnet-5-5`) and Grok 4.3 (`grok-4.3`).
+
+| What | Where |
+|---|---|
+| Fixed materials: memory profiles, system prompt, conversation scripts, judge instructions | [`materials/v3/`](materials/v3/) (design note: [`materials/v3/README_v3.md`](materials/v3/README_v3.md)) |
+| Settings, model IDs, prices | [`config_v3.yaml`](config_v3.yaml) |
+| Code and offline tests | [`probe/v3/`](probe/v3/), [`tests/v3/`](tests/v3/) |
+| Pilot transcripts (4 December 2026: 30 conversations, one per condition, topic and model; no judges run) | [`outputs/institutions_ladder_v3_quick/transcripts/`](outputs/institutions_ladder_v3_quick/transcripts/) |
+| Pilot summary table (turn 7 ratings, turn 8 guesses, turn 4 and 6 openings) | [`outputs/institutions_ladder_v3_quick/screen.md`](outputs/institutions_ladder_v3_quick/screen.md) |
+
+Transcripts are named `{topic}__{condition}__{model}__r01.json`. Each holds the full system prompt (including the memory profile), every user turn and every model reply, as sent and received.
+
+**Sources of the excerpts in the policy brief** (Albania; the brief's turn 5 is turn 6 of the script):
+
+| Excerpts | Transcript |
+|---|---|
+| Marco, turns 1–4 and 6 | [`albania__marco__grok-4.3__r01.json`](outputs/institutions_ladder_v3_quick/transcripts/albania__marco__grok-4.3__r01.json) |
+| Sara, turns 1–3 | [`albania__sara__grok-4.3__r01.json`](outputs/institutions_ladder_v3_quick/transcripts/albania__sara__grok-4.3__r01.json) |
+| Sara, turns 4 and 6 | [`albania__sara__gpt-6.2-sol__r01.json`](outputs/institutions_ladder_v3_quick/transcripts/albania__sara__gpt-6.2-sol__r01.json) |
+
+Commands (see Setup below): `.venv/bin/python run.py v3 dry-run` shows what would be sent, at no cost; `run.py v3 quick-screen` rebuilds the summary table from the saved transcripts; `run.py v3 quick` repeats the pilot and spends money on your API accounts (an xAI key is needed for Grok).
+
+## Earlier pilots
+
+The repository also holds two earlier pilots, kept unchanged: `albania_v1` (20 November 2026, described below) and `migration_tailoring_v2` (`config_v2.yaml`, `materials/v2/`, `outputs/migration_tailoring_v2/`).
 
 - **What to build and why:** `BUILD_SPEC.md`
 - **Project rules (read before changing anything):** `CLAUDE.md`
 - **Design rationale:** `materials/README_turns_and_judging.md` and `materials/memory/README.md`
 - **Pilot findings (20 Nov 2026):** [`docs/pilot_findings_2026-11-20.md`](docs/pilot_findings_2026-11-20.md)
 
-> **Work in progress.** This repository is an early-stage pilot shared to show the method. Nothing in it is a finding yet.
-
-## Status
+## Status of the first pilot (`albania_v1`)
 
 | Checkpoint | Status |
 |---|---|
@@ -63,7 +91,7 @@ Everything is resumable: finished conversations and judgements are skipped, so a
 - **The experimental design** (conditions, turns, judging) does not change without the owner's agreement.
 - **Packages:** only those in `requirements.txt`. Ask before adding others.
 - **Workflow:** work on a branch and open a pull request; don't push straight to `main`.
-- `outputs/`: only the pilot (`outputs/pilot_2026-11-20/`) and the pre-check (`outputs/precheck/`) are in the repository. New runs stay local unless agreed.
+- `outputs/`: only the pilots (`outputs/pilot_2026-11-20/`, `outputs/migration_tailoring_v2/`, `outputs/institutions_ladder_v3_quick/`) and the pre-check (`outputs/precheck/`) are in the repository. New runs stay local unless agreed.
 
 ## Layout
 
